@@ -195,3 +195,46 @@ def test_invalid_locations_are_not_recommended_for_gt004():
     top_location = str(result.iloc[0]["candidate_location"])
 
     assert top_location != invalid_location
+
+def test_historical_cycle_count_contradiction_is_preserved_for_gt005():
+    """
+    GT-005 has an earlier zero-stock count followed by a later
+    recount of 6 units. Both events must remain visible in evidence.
+    """
+    (
+        inventory,
+        putaway,
+        moves,
+        pick_failures,
+        cycle_counts,
+        locations,
+    ) = load_data(str(DATA_DIR))
+
+    result = investigate_sku(
+        "SKU-00005",
+        inventory,
+        putaway,
+        moves,
+        pick_failures,
+        cycle_counts,
+        locations,
+    )
+
+    candidate = result[
+        result["candidate_location"] == "D-05-05-02"
+    ]
+
+    assert not candidate.empty
+
+    evidence = candidate.iloc[0]["evidence"]
+
+    assert any(
+        "Latest cycle count found 6 unit(s)" in item
+        for item in evidence
+    )
+
+    assert any(
+        "Historical discrepancy" in item
+        and "earlier cycle count recorded zero stock" in item
+        for item in evidence
+    )
