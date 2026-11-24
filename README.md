@@ -1,4 +1,4 @@
-# Inventory Discrepancy Finder
+ Inventory Discrepancy Finder
 
 An evidence-based inventory investigation prototype for e-commerce fulfilment centres.
 
@@ -73,7 +73,7 @@ These intentional empty values are preserved because they represent specific eva
 
 ## 7. Evaluation Results
 
-The prototype was evaluated using six ground-truth scenarios.
+## Evaluation Results
 
 | Metric | Result |
 |---|---:|
@@ -149,7 +149,7 @@ Run the data quality audit:
 python3 data_quality_audit.py
 ```
 
-Run the Streamlit application:
+### 3. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
