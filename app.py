@@ -3241,6 +3241,7 @@ def review_70_page():
         "it does not create fake reviewer ratings or quotes."
     )
 
+
     self_tasks = [
         ("self_task_1", "Find a discrepancy", "Open Discrepancy Finder and inspect a ranked SKU."),
         ("self_task_2", "Interpret the recommendation", "Open SKU Investigation and identify the recommended location and evidence score."),
@@ -3251,9 +3252,18 @@ def review_70_page():
 
     completed = []
     for key, task, instruction in self_tasks:
-        completed.append(
-            st.checkbox(f"{task} — {instruction}", key=key)
+        saved_key = f"{key}_saved"
+
+        if key not in st.session_state:
+            st.session_state[key] = st.session_state.get(saved_key, False)
+
+        task_completed = st.checkbox(
+            f"{task} — {instruction}",
+            key=key
         )
+
+        st.session_state[saved_key] = task_completed
+        completed.append(task_completed)
 
     self_completed = sum(completed)
     if self_completed == len(self_tasks):
